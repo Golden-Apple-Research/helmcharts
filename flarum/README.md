@@ -1,8 +1,20 @@
 # Flarum Helm-Chart
 
-Dieser Chart installiert das OCI-Image dieses Projekts mit PHP-FPM/Nginx,
-persistentem Storage und optionaler Ingress-Anbindung. Das Image selbst wird
-nicht von Helm gebaut; seine Definition liegt in `../docker/Dockerfile`.
+Chart aus dem Repository
+[Golden-Apple-Research/helmcharts](https://github.com/Golden-Apple-Research/helmcharts)
+für ein [Flarum](https://flarum.org)-Forum.
+
+Dieser Chart installiert ein Flarum-OCI-Image mit PHP-FPM/Nginx, persistentem
+Storage und optionaler Ingress-Anbindung. Das Image selbst wird nicht von Helm
+gebaut, sondern muss über `image.repository` und `image.tag` referenziert werden.
+
+Die folgenden Befehle gehen davon aus, dass das Repository geklont und das
+Chart-Verzeichnis `flarum/` das aktuelle Arbeitsverzeichnis ist:
+
+```bash
+git clone https://github.com/Golden-Apple-Research/helmcharts.git
+cd helmcharts/flarum
+```
 
 ## Voraussetzungen
 
@@ -14,7 +26,7 @@ nicht von Helm gebaut; seine Definition liegt in `../docker/Dockerfile`.
 ## Schnellstart (SQLite)
 
 ```bash
-helm upgrade --install flarum ./helm \
+helm upgrade --install flarum . \
   --namespace forum --create-namespace \
   --set image.repository=registry.example.com/flarum \
   --set image.tag=1.0.0 \
@@ -51,11 +63,11 @@ kubectl -n forum create secret generic flarum-admin \
   --from-literal=password='admin-passwort'
 ```
 
-Dann `helm/ci/mariadb-values.yaml` kopieren und URL, Image und Hostnamen
+Dann `ci/mariadb-values.yaml` kopieren und URL, Image und Hostnamen
 anpassen:
 
 ```bash
-helm upgrade --install flarum ./helm -n forum -f values-production.yaml
+helm upgrade --install flarum . -n forum -f values-production.yaml
 ```
 
 Die generierte `config.php` liest Datenbankdaten zur Laufzeit aus
@@ -68,7 +80,7 @@ Für das mitgelieferte Beispiel muss `flarum.local` auf den Ingress-Controller
 zeigen, beispielsweise lokal über `/etc/hosts`.
 
 ```bash
-helm upgrade --install flarum ./helm -n forum \
+helm upgrade --install flarum . -n forum \
   --set image.repository=registry.example.com/flarum \
   --set image.tag=1.0.0 \
   --set flarum.url=https://forum.example.com \
@@ -127,9 +139,9 @@ Assets. SQLite und HPA werden durch Chart-Validierungen abgelehnt.
 ## Prüfen und testen
 
 ```bash
-helm lint ./helm
-helm template flarum ./helm
-helm template flarum ./helm -f helm/ci/mariadb-values.yaml
+helm lint .
+helm template flarum .
+helm template flarum . -f ci/mariadb-values.yaml
 helm test flarum -n forum
 kubectl -n forum logs deployment/flarum
 ```
