@@ -9,6 +9,7 @@ Repository: <https://github.com/Golden-Apple-Research/helmcharts>
 | Chart | Beschreibung | Version |
 |---|---|---|
 | [`flarum`](./flarum) | [Flarum](https://flarum.org)-Forum (PHP-FPM/Nginx) mit persistentem Storage und optionalem Ingress | 0.1.0 |
+| [`codeapi`](./codeapi) | Vendor des [ClickHouse/code-interpreter](https://github.com/ClickHouse/code-interpreter)-Helm-Charts (LibreChat Code Interpreter); GAR-Patches siehe [`codeapi/VENDOR.md`](./codeapi/VENDOR.md) | 0.3.3 (Upstream v1.11.1) |
 
 ## Verwendung
 
